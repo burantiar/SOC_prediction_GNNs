@@ -15,7 +15,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.preprocessing import MinMaxScaler
 
 FEATURE_COLUMNS = ["LOAD DATASET COLUMNS HERE"]
-METRICS = ["MSE", "RMSE", "MAE", "R2", "Bias", "MAPE (%)", "MAPE"]
+METRICS = ["MSE", "RMSE", "MAE", "R2", "Bias", "MAPE"]
 
 
 def project_coordinates(coordinates):
@@ -95,14 +95,15 @@ def evaluate_predictions(observed_log, predicted_log):
         if not np.isfinite(predicted).all():
             raise ValueError("Back-transformed predictions overflowed.")
         mse = mean_squared_error(observed, predicted)
+        mape = (
+            100 * np.mean(np.abs(observed - predicted) / observed)
+            if scale == "Original (g/kg)"
+            else np.nan
+        )
         rows.append(dict(Scale=scale, MSE=mse, RMSE=np.sqrt(mse),
                          MAE=mean_absolute_error(observed, predicted),
                          R2=r2_score(observed, predicted), Bias=np.mean(predicted-observed),
-                         **{"MAPE (%)": 100*np.mean(np.abs(observed-predicted)/observed)
-                            if scale == "Original (g/kg)" else np.nan,
-                            "MAPE (W)": np.mean(np.abs(observed-predicted)/
-                                                np.maximum(np.abs(predicted), 1))
-                            if scale == "Natural log" else np.nan}))
+                         MAPE=mape))
     return pd.DataFrame(rows)
 
 
@@ -127,7 +128,12 @@ def save_predictions(folder, name, seed, data, predictions):
 
 
 def summarize(output):
-    tables = [pd.read_csv(path) for path in Path(output).glob("*/metrics.csv")]
+    tables = [
+        pd.read_csv(path)
+        .rename(columns={"MAPE (%)": "MAPE"})
+        .drop(columns="MAPE (W)", errors="ignore")
+        for path in Path(output).glob("*/metrics.csv")
+    ]
     if tables:
         results = pd.concat(tables, ignore_index=True)
         results.to_csv(Path(output) / "metrics_per_seed.csv", index=False)
