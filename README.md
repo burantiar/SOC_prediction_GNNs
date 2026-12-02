@@ -14,11 +14,6 @@ The scripts in this repository cover the regional prediction experiments, includ
 | `moran.py` | Training-only local Moran auxiliary target and weights 0.25, 0.5, 0.75 |
 | `shap_experiments.py` | Own-node and grouped neighbourhood Kernel SHAP of a specified graph checkpoint |
 
-## Data preprocessing
-
-The input is the already-created LUCAS 2015/2018 covariate CSV. 
-The target is `ln(SOC)`, with no offset; SOC must be finite and positive. 
-`season` identifies survey year.
 
 ## Run
 
