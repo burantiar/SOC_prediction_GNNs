@@ -2,7 +2,7 @@
 
 **Natalia Efremova, Weiying Zhao, and Aleksei Unagaev**
 
-This repository accompanies our study of soil organic carbon (SOC) monitoring at two scales. The regional analysis compares graph neural networks for predicting SOC concentration from Earth observation and environmental covariates at 21,244 LUCAS topsoil observations from the 2015 and 2018 surveys. The farm-scale analysis illustrates how spectral clustering and conditioned Latin hypercube sampling can inform the placement of soil sampling locations.
+This repository accompanies our study of soil organic carbon (SOC) monitoring. The regional analysis compares different GNN backbones for predicting SOC concentration from Earth observation and environmental covariates using LUCAS topsoil dataset. The farm-scale analysis illustrates how spectral clustering and conditioned Latin hypercube sampling can inform the placement of soil sampling locations.
 
 The scripts in this repository cover the regional prediction experiments, including preprocessing, baseline comparisons, graph models, and Kernel SHAP analyses.
 
