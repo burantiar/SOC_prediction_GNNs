@@ -1,4 +1,10 @@
-# SOC prediction
+# Earth observation and artificial intelligence for soil organic carbon monitoring at regional and farm scales
+
+**Natalia Efremova, Weiying Zhao, and Aleksei Unagaev**
+
+This repository accompanies our study of soil organic carbon (SOC) monitoring at two scales. The regional analysis compares graph neural networks for predicting SOC concentration from Earth observation and environmental covariates at 21,244 LUCAS topsoil observations from the 2015 and 2018 surveys. The farm-scale analysis illustrates how spectral clustering and conditioned Latin hypercube sampling can inform the placement of soil sampling locations.
+
+The scripts in this repository cover the regional prediction experiments, including preprocessing, baseline comparisons, graph models, and Kernel SHAP analyses.
 
 | File | Purpose |
 |---|---|
@@ -26,5 +32,19 @@ python preprocessing.py /path/to/existing_covariates.csv --output results
 python baselines.py --data results/data.joblib --output results/baselines
 python pe_gnn.py --data results/data.joblib --output results/graphs
 python moran.py --data results/data.joblib --output results/graphs
+```
+
+## Citation
+
+If you use this code, please cite the accompanying manuscript.
+
+```bibtex
+@article{efremova_soc_monitoring,
+  author    = {Efremova, Natalia and Zhao, Weiying and Unagaev, Aleksei},
+  title     = {Earth observation and artificial intelligence for soil
+               organic carbon monitoring at regional and farm scales},
+  journal   = {Scientific Reports},
+  publisher = {Nature Portfolio}
+}
 ```
 
